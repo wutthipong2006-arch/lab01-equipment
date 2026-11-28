@@ -7,3 +7,9 @@ document.querySelector('#summary').textContent = `มีอุปกรณ์ ${
 
 // CP5: ให้ AI เขียนโค้ดต่อจากบรรทัดนี้
 // แสดงอุปกรณ์แต่ละชิ้นใน <ul id="equipment-list"> พร้อมคำว่า "ว่าง" หรือ "ถูกยืม"
+document.querySelector('#equipment-list').innerHTML = items.map(item => `
+  <li>
+    <strong>${item.name}</strong> - ${item.description}
+    ${item.available ? 'ว่าง' : 'ถูกยืม'}
+  </li>
+`).join('')
